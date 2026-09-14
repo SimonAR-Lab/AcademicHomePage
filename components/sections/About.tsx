@@ -16,6 +16,8 @@ const CONGRATS_ICON = 'imgs/icon/congrats.png';
 
 const shouldShowCongratsIcon = (title: string) => (
   title.includes('Defense Completed') ||
+  title.includes('Ph.D. Awarded') ||
+  title.includes('Dissertation Award') ||
   title.includes('Featured') ||
   title.includes('Honor') ||
   title.includes('Paper Accepted') ||
@@ -30,7 +32,7 @@ const profileLinks = [
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/Simon-Pei',
+    href: 'https://github.com/simon1059770342',
     icon: CodeXml,
   },
   {
@@ -74,7 +76,7 @@ const About: React.FC = () => {
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             <span className="inline-flex items-center gap-2">
               <GraduationCap className="h-4 w-4 text-brand-600" aria-hidden="true" />
-              UESTC Ph.D. Candidate
+              Ph.D., UESTC
             </span>
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 text-brand-600" aria-hidden="true" />
@@ -132,8 +134,8 @@ const About: React.FC = () => {
 
         <div>
           <p className="text-base leading-7 text-[#526263] sm:text-lg sm:leading-8">
-            I am a Ph.D. candidate at <strong className="font-semibold text-ink">UESTC</strong> and
-            was a visiting Ph.D. student at{' '}
+            I received my Ph.D. in Electronic Information from <strong className="font-semibold text-ink">UESTC</strong> in June 2026 and
+            was a visiting student researcher at{' '}
             <a
               href="https://wit.kaist.ac.kr/team"
               target="_blank"

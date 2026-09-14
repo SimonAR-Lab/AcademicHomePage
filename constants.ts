@@ -6,10 +6,12 @@ export const RESEARCH_INTERESTS = [
 ];
 
 export const NEWS: NewsItem[] = [
+  { date: "2026.06", title: "Ph.D. Awarded", description: "Received a Ph.D. in Electronic Information from UESTC in June 2026.", highlight: true },
+  { date: "2026", title: "Outstanding Doctoral Dissertation Award", description: "Received UESTC's university-level Outstanding Doctoral Dissertation Award and Outstanding Graduate Student honor for the Class of 2026.", highlight: true },
   { date: "2026.05", title: "Ph.D. Defense Completed", description: "Completed the Ph.D. defense on May 28, 2026.", highlight: true },
   { date: "2025.11", title: "Featured by UESTC", description: "Featured in UESTC's 'Takes Me to See the World' series on exploring future human-AI symbiosis at the intersection of AR and AI.", link: "https://mp.weixin.qq.com/s/uvNcBX9Ou_LuxPm8EfBM0Q", highlight: true },
   { date: "2025", title: "Academic Rising Star Honor", description: "Received the Academic Rising Star Honor of UESTC." },
-  { date: "2025.10", title: "Volunteer @ ISMAR 2025", description: "Will serve as a Student Volunteer at ISMAR 2025 in Daejeon, South Korea." },
+  { date: "2025.10", title: "Volunteer @ ISMAR 2025", description: "Served as a Student Volunteer at ISMAR 2025 in Daejeon, South Korea." },
   { date: "2025.07", title: "Paper Accepted to MM 2025", description: "Paper 'InteractGuide' accepted as an Oral Paper at ACM Multimedia 2025.", highlight: true },
   { date: "2025.07", title: "Paper Accepted to UIST 2025", description: "Paper 'AttentionAR' accepted to ACM UIST 2025.", highlight: true },
   { date: "2025.04", title: "Volunteer @ CHI 2025", description: "Served as a Student Volunteer at ACM CHI 2025 in Yokohama, Japan." },
@@ -22,12 +24,12 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'phd-uestc',
     institution: 'University of Electronic Science and Technology of China (UESTC)',
-    degree: 'Ph.D. Candidate in Electronic Information',
-    period: '09/2022 - 05/2026',
-    location: 'China',
+    degree: 'Ph.D. in Electronic Information',
+    period: '09/2022 - 06/2026',
+    location: 'Chengdu, China',
     details: [
       'School of Computer Science and Engineering',
-      'Completed Ph.D. defense on May 28, 2026',
+      'Outstanding Doctoral Dissertation Award (University-Level, Class of 2026)',
       'Awarded the Academic Rising Star Honor of UESTC',
       'GPA: 3.84 / 4.0'
     ]
@@ -35,13 +37,14 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'master-swust',
     institution: 'Southwest University of Science and Technology',
-    degree: 'M.A. in Computer Science and Technology',
+    degree: 'M.Sc. in Computer Science and Technology',
     period: '09/2018 - 06/2021',
-    location: 'China',
+    location: 'Mianyang, China',
     details: [
       'Outstanding Master\'s Thesis',
       'Score: 90.88 / 100.0 (Ranked First in grade)',
-      'Nominated for Best Paper Award at ICVRV 2019'
+      'Best Paper Honorable Mention Award at ICVRV 2019',
+      'School of Computer Science and Technology'
     ]
   },
   {
@@ -49,11 +52,12 @@ export const EDUCATION: EducationItem[] = [
     institution: 'Sichuan University of Science and Engineering',
     degree: 'B.S. in Internet of Things Engineering',
     period: '09/2014 - 06/2018',
-    location: 'China',
+    location: 'Zigong, China',
     details: [
       'GPA: 3.7 / 5.0 (Ranked First in major)',
       'National Scholarship (2015-2017)',
-      'Sichuan Province Outstanding Graduate (2017-2018)'
+      'Sichuan Province Outstanding Graduate (2018)',
+      'School of Computer Science'
     ]
   }
 ];
@@ -61,11 +65,13 @@ export const EDUCATION: EducationItem[] = [
 export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'visiting-kaist',
-    role: 'Visiting Ph.D. Student',
+    role: 'Visiting Student Researcher',
     company: 'KAIST WIT Lab',
     period: '03/2025 - 03/2026',
     location: 'Daejeon, South Korea',
-    tag: 'Research Visit'
+    tag: 'Research Visit',
+    description: 'Research in the WIT Lab under the supervision of Professor Ian Oakley.',
+    url: 'https://wit.kaist.ac.kr/team'
   },
   {
     id: 'thoughtworks',
@@ -81,7 +87,7 @@ export const PUBLICATIONS: Publication[] = [
   {
     id: 'c1',
     title: 'InteractGuide: LLM-Enhanced Multimodal Reasoning for User-Centric Interaction Recommendations in AR-HRI Authoring',
-    authors: 'Yunqiang Pei, Hongrong Yang, Kaiyue Zhang, Guoqing Wang, Peng Wang, Chaoning Zhang, Yang Yang, Heng Tao Shen',
+    authors: 'Yunqiang Pei, Hongrong Yang, Kaiyue Zhang, Guoqing Wang*, Peng Wang, Chaoning Zhang, Yang Yang, Heng Tao Shen',
     venue: 'ACM International Conference on Multimedia (MM)',
     year: 2025,
     type: 'conference',
@@ -140,13 +146,13 @@ export const PUBLICATIONS: Publication[] = [
   {
     id: 'c5',
     title: 'Toward Optimized AR-based Human-Robot Interaction Ergonomics: Modeling and Predicting Interaction Comfort',
-    authors: 'Yunqiang Pei, Kaiyue Zhang, Ziyang Lu, Mingfeng Zha, Guoqing Wang*, Zhitao Liu, Ning Xie, Yang Yang, Heng Tao Shen',
-    venue: 'IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (IEEE VRW)',
+    authors: 'Yunqiang Pei, Bowen Jiang, Kaiyue Zhang, Ziyang Lu, Mingfeng Zha, Guoqing Wang*, Zhitao Liu, Ning Xie, Yang Yang, Heng Tao Shen',
+    venue: 'IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)',
     year: 2024,
     type: 'poster',
-    tags: ["Ergonomics", "Poster"],
+    tags: ["Ergonomics", "VRW Poster"],
     image: 'imgs/optimized/paper_imgs/VR24_img.webp',
-    pdf: 'https://scholar.google.com/scholar?q=Toward%20Optimized%20AR-based%20Human-Robot%20Interaction%20Ergonomics%3A%20Modeling%20and%20Predicting%20Interaction%20Comfort'
+    pdf: 'https://doi.org/10.1109/VRW62533.2024.00195'
   },
   {
     id: 'c6',
@@ -162,12 +168,12 @@ export const PUBLICATIONS: Publication[] = [
   {
     id: 'c7',
     title: 'Multimodal Apology: Using WebXR to Repair Trust with Virtual Companion',
-    authors: 'Yunqiang Pei, Renming Huang, Guoqing Wang*, Yang Yang, Heng Tao Shen',
-    venue: 'IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (IEEE VRW)',
+    authors: 'Yunqiang Pei, Renming Huang, Guoqing Wang*, Yang Yang, Ning Xie, Heng Tao Shen',
+    venue: 'IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)',
     year: 2023,
     type: 'poster',
-    tags: ["WebXR", "Trust Repair", "Poster"],
-    pdf: 'https://scholar.google.com/scholar?q=Multimodal%20Apology%3A%20Using%20WebXR%20to%20Repair%20Trust%20with%20Virtual%20Companion'
+    tags: ["WebXR", "Trust Repair", "VRW Poster"],
+    pdf: 'https://doi.org/10.1109/VRW58643.2023.00206'
   },
   {
     id: 'c8',

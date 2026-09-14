@@ -42,6 +42,8 @@ export interface ExperienceItem {
   period: string;
   location: string;
   tag?: string;
+  description?: string;
+  url?: string;
 }
 
 export interface NewsItem {

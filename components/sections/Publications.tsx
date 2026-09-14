@@ -9,7 +9,7 @@ interface PublicationsProps {
   onHardwareSelect?: (hardwareId: string) => void;
 }
 
-type PublicationFilter = 'all' | 'conference' | 'journal' | 'highlight';
+type PublicationFilter = 'all' | 'conference' | 'journal' | 'poster' | 'highlight';
 
 const Publications: React.FC<PublicationsProps> = ({ onHardwareSelect }) => {
   const [filter, setFilter] = useState<PublicationFilter>('all');
@@ -43,6 +43,7 @@ const Publications: React.FC<PublicationsProps> = ({ onHardwareSelect }) => {
     highlight: PUBLICATIONS.filter((publication) => publication.highlight).length,
     conference: PUBLICATIONS.filter((publication) => publication.type === 'conference').length,
     journal: PUBLICATIONS.filter((publication) => publication.type === 'journal').length,
+    poster: PUBLICATIONS.filter((publication) => publication.type === 'poster').length,
   };
 
   const awardTags = new Set(['Best Paper Nomination', 'Best Paper Honorable Mention']);
@@ -51,6 +52,7 @@ const Publications: React.FC<PublicationsProps> = ({ onHardwareSelect }) => {
     { id: 'highlight', label: 'Selected', count: counts.highlight },
     { id: 'conference', label: 'Conference', count: counts.conference },
     { id: 'journal', label: 'Journal', count: counts.journal },
+    { id: 'poster', label: 'VRW Posters', count: counts.poster },
   ];
 
   return (
@@ -62,7 +64,7 @@ const Publications: React.FC<PublicationsProps> = ({ onHardwareSelect }) => {
         description="Research in augmented reality, human-AI interaction, and multimodal systems."
         aside={
           <div
-            className="flex w-fit max-w-full overflow-x-auto rounded-md border border-[#cfdad7] bg-white p-1"
+            className="flex w-fit max-w-full flex-wrap rounded-md border border-[#cfdad7] bg-white p-1"
             role="group"
             aria-label="Filter publications"
           >

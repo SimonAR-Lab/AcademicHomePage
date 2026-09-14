@@ -10,19 +10,30 @@ import {
   Languages,
   MapPin,
   Users,
+  Mic,
+  Newspaper,
+  Cpu,
 } from 'lucide-react';
 import PageHeader from '../PageHeader';
 
 const awards = [
-  'National Scholarship (2015-2017)',
-  'Sichuan Province Outstanding Graduate',
+  'Outstanding Doctoral Dissertation Award, UESTC (University-Level, Class of 2026)',
+  'Outstanding Graduate Student, UESTC (University-Level, Class of 2026)',
+  'Academic Rising Star Honor of UESTC (2025)',
   'Best Paper Nomination, ACM Multimedia 2024',
-  'Best Paper Honorable Mention, ICVRV 2019',
-  'UESTC Academic Rising Star',
+  'First-Class Scholarship (2024)',
+  'Second Prize, National University Student Five Minute Research Presentation (English, 2023)',
+  'Second-Class Scholarship (2023, 2025; awarded twice)',
+  'Freshman Scholarship (2022)',
+  "Outstanding Master's Thesis (2021)",
+  'Best Paper Honorable Mention Award, ICVRV 2019',
+  'National Scholarship (2015-2017; awarded for two consecutive years)',
+  'Sichuan Province Outstanding Graduate (2018)',
+  'First-Class Scholarship (2014-2017; awarded for three consecutive years)',
 ];
 
 const languages = [
-  { name: 'Chinese', level: 'Native / Proficient' },
+  { name: 'Chinese', level: 'Proficient' },
   { name: 'English', level: 'Advanced' },
   { name: 'Korean', level: 'Intermediate' },
 ];
@@ -36,7 +47,7 @@ const CV: React.FC = () => (
       description="Education, professional experience, honors, academic service, and training."
       aside={
         <a
-          href="pdfs/Brief.pdf"
+          href="pdfs/Brief.pdf?v=20260914"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-md border border-[#cfdad7] bg-white px-4 py-2 text-sm font-semibold text-[#465657] transition-colors hover:border-brand-400 hover:text-brand-800"
@@ -91,7 +102,12 @@ const CV: React.FC = () => (
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h3 className="text-lg font-bold text-ink">{experience.role}</h3>
-                <p className="mt-1 text-sm font-semibold text-[#465657]">{experience.company}</p>
+                <p className="mt-1 text-sm font-semibold text-[#465657]">
+                  {experience.url ? (
+                    <a href={experience.url} target="_blank" rel="noopener noreferrer" className="text-brand-700 underline underline-offset-4">{experience.company}</a>
+                  ) : experience.company}
+                </p>
+                {experience.description && <p className="mt-2 text-sm leading-6 text-muted">{experience.description}</p>}
                 <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted">
                   <MapPin className="h-4 w-4 text-[#8a9795]" aria-hidden="true" />
                   {experience.location}
@@ -127,6 +143,10 @@ const CV: React.FC = () => (
     </CVSection>
 
     <CVSection icon={Users} title="Academic Service">
+      <div className="border-t border-line py-5">
+        <h3 className="text-sm font-bold text-ink">Peer Review</h3>
+        <p className="mt-2 text-sm leading-7 text-muted">AAAI, UIST, CHI, CSCW, ISMAR, VRST, UbiComp/ISWC, IUI, MM, DIS, IDC, IMX</p>
+      </div>
       <div className="divide-y divide-[#e5ebe9] border-y border-[#e5ebe9]">
         {VOLUNTEERING.map((service) => (
           <article
@@ -144,6 +164,30 @@ const CV: React.FC = () => (
             </p>
           </article>
         ))}
+      </div>
+    </CVSection>
+
+    <CVSection icon={Mic} title="Invited Talks">
+      <article className="border-y border-line py-5">
+        <p className="font-mono text-xs font-bold text-brand-700">03/2025</p>
+        <h3 className="mt-2 text-lg font-bold text-ink">Enhancing XR Interactions: Comfort, Emotion, and Safety</h3>
+        <p className="mt-2 text-sm text-muted">Lunch Seminar, WIT Lab, KAIST</p>
+      </article>
+    </CVSection>
+
+    <CVSection icon={Newspaper} title="Selected Press Coverage">
+      <article className="border-y border-line py-5">
+        <p className="font-mono text-xs font-bold text-brand-700">11/2025</p>
+        <a href="https://mp.weixin.qq.com/s/uvNcBX9Ou_LuxPm8EfBM0Q" target="_blank" rel="noopener noreferrer" className="mt-2 block text-sm font-semibold leading-6 text-brand-700 underline underline-offset-4">
+          UESTC Takes Me to See the World: Exploring the Future of Human-AI Symbiosis at the Intersection of AR and AI
+        </a>
+      </article>
+    </CVSection>
+
+    <CVSection icon={Cpu} title="Hardware Experience">
+      <div className="border-y border-line py-5">
+        <p className="text-sm leading-7 text-muted">HoloLens 2, XREAL Air 2 Ultra, XREAL 1S, Beam Pro, Eye, Shimmer3R GSR+, BrainCo OxyZen, OpenBCI Ganglion</p>
+        <a href="#hardware" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-700">Research Hardware <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
       </div>
     </CVSection>
 
@@ -170,7 +214,7 @@ const CV: React.FC = () => (
           <h3 className="mt-1 text-lg font-bold text-ink">Girton College, Cambridge</h3>
           <p className="mt-1 font-mono text-xs text-[#7a8887]">Jan 2023 - Feb 2023</p>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Completed the programme with the assessed module in Machine Learning.
+            Participated in the online Machine Learning Winter Programme organised by Girton College, Cambridge.
           </p>
         </article>
       </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Activity, BookOpen, Calendar, Cpu, DollarSign, ExternalLink, Eye, Link2 } from 'lucide-react';
+import { Activity, BookOpen, Calendar, Cpu, DollarSign, ExternalLink, Link2 } from 'lucide-react';
 import PageHeader from '../PageHeader';
 
 type HardwareCategory = 'HMD & Glass' | 'PPG & GSR' | 'EEG & IMU';
@@ -24,16 +24,13 @@ interface HardwareDevice {
   sources: HardwareLink[];
 }
 
-const VISITOR_BADGE =
-  'https://visitor-badge.laobi.icu/badge?page_id=simon-pei.academic-homepage.hardware&left_text=Hardware%20views';
-
 const HARDWARE_DEVICES: HardwareDevice[] = [
   {
     id: 'hololens-2',
     name: 'Microsoft HoloLens 2',
     category: 'HMD & Glass',
     image: 'imgs/optimized/hardware/hololens.webp',
-    imageAlt: 'Microsoft HoloLens 2 exploded view',
+    imageAlt: 'Microsoft HoloLens 2 headset',
     price: 'Historical launch price USD 3,500; production has ended and support continues in maintenance mode.',
     release: 'Announced Feb 24, 2019; shipping began Nov 7, 2019.',
     sensors: [
@@ -63,7 +60,7 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
     id: 'xreal-air-2-ultra',
     name: 'XREAL Air 2 Ultra',
     category: 'HMD & Glass',
-    image: 'imgs/optimized/hardware/xreal-air-2-ultra.webp',
+    image: 'imgs/optimized/hardware/xreal-air-2-ultra-transparent.png',
     imageAlt: 'XREAL Air 2 Ultra product render',
     price: 'Launch price USD 699; Japan official store JPY 99,800.',
     release: 'Announced at CES on Jan 7, 2024; supply began around Mar 2024.',
@@ -98,7 +95,7 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
     id: 'xreal-1s',
     name: 'XREAL 1S',
     category: 'HMD & Glass',
-    image: 'imgs/optimized/hardware/xreal-1s.webp',
+    image: 'imgs/optimized/hardware/xreal-1s-transparent.png',
     imageAlt: 'XREAL 1S product render',
     price: 'US official store USD 449; Japan reference JPY 67,980.',
     release: 'First shown at XR Kaigi on Dec 1, 2025; Japan shipment Jan 2026; CES 2026 global showcase.',
@@ -157,7 +154,7 @@ const HARDWARE_DEVICES: HardwareDevice[] = [
     id: 'xreal-eye',
     name: 'XREAL Eye',
     category: 'HMD & Glass',
-    image: 'imgs/optimized/hardware/xreal-eye.webp',
+    image: 'imgs/optimized/hardware/xreal-eye-transparent.png',
     imageAlt: 'XREAL Eye product render',
     price: 'US official store USD 99, marked as coming soon in some regions; Japan official store JPY 13,980.',
     release: 'Introduced around the XREAL One / 1S ecosystem; regional availability varies.',
@@ -330,19 +327,6 @@ const Hardware: React.FC<HardwareProps> = ({ focusDeviceId }) => {
         eyebrow="Research toolkit"
         title="Research Hardware"
         description="Devices I have worked with across AR displays, physiological sensing, EEG, and spatial computing."
-        aside={
-          <div className="flex items-center gap-2 border-l border-line pl-4">
-            <Eye className="h-4 w-4 text-[#7a8887]" aria-hidden="true" />
-            <img
-              src={VISITOR_BADGE}
-              alt="Hardware page visits"
-              className="h-5"
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        }
       />
 
       <dl className="grid grid-cols-2 border-y border-line bg-white md:grid-cols-4">
