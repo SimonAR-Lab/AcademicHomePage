@@ -1,6 +1,6 @@
-# Yunqiang Pei Academic Homepage
+# Academic Homepage
 
-Personal academic homepage for Yunqiang Pei, focused on augmented reality, artificial intelligence, and proactive AR assistants.
+Simon Pei's academic homepage focuses on augmented reality, artificial intelligence, and proactive AR assistants.
 
 ## Development
 
@@ -55,7 +55,7 @@ styles.css           Tailwind entry point and global styles
 Static assets use paths relative to Vite's configured base, for example:
 
 ```tsx
-<img src="imgs/profilephoto260616.avif" alt="Yunqiang Pei" />
+<img src="imgs/profilephoto260616.avif" alt="Profile photo" />
 ```
 
 Original high-resolution images are not kept in `public/` after an optimized copy has replaced them. Private notes and generated inspection files are excluded by `.gitignore`.
