@@ -6,7 +6,7 @@ export const RESEARCH_INTERESTS = [
 ];
 
 export const NEWS: NewsItem[] = [
-  { date: "2026.06", title: "Ph.D. Awarded", description: "Received a Ph.D. in Electronic Information from UESTC in June 2026.", highlight: true },
+  { date: "2026.06", title: "Earned My Ph.D.", description: "I earned my doctorate in Electronic Information from UESTC.", highlight: true },
   { date: "2026", title: "Outstanding Doctoral Dissertation Award", description: "Received UESTC's university-level Outstanding Doctoral Dissertation Award and Outstanding Graduate Student honor for the Class of 2026.", highlight: true },
   { date: "2026.05", title: "Ph.D. Defense Completed", description: "Completed the Ph.D. defense on May 28, 2026.", highlight: true },
   { date: "2025.11", title: "Featured by UESTC", description: "Featured in UESTC's 'Takes Me to See the World' series on exploring future human-AI symbiosis at the intersection of AR and AI.", link: "https://mp.weixin.qq.com/s/uvNcBX9Ou_LuxPm8EfBM0Q", highlight: true },
@@ -173,6 +173,7 @@ export const PUBLICATIONS: Publication[] = [
     year: 2023,
     type: 'poster',
     tags: ["WebXR", "Trust Repair", "VRW Poster"],
+    image: 'imgs/optimized/paper_imgs/Multimodal-Apology.webp',
     pdf: 'https://doi.org/10.1109/VRW58643.2023.00206'
   },
   {
@@ -183,11 +184,12 @@ export const PUBLICATIONS: Publication[] = [
     year: 2021,
     type: 'conference',
     tags: ["WebAR", "InfoVis"],
-    pdf: 'https://ieeexplore.ieee.org/document/9551068'
+    image: 'imgs/optimized/paper_imgs/IV-WA.webp',
+    pdf: 'https://doi.org/10.1109/PRAI53619.2021.9550794'
   },
   {
     id: 'c9',
-    title: 'Wa vis: A Web-based Augmented Reality Text Data Visual Analysis Tool',
+    title: 'WA VIS: A Web-based Augmented Reality Text Data Visual Analysis Tool',
     authors: 'Yunqiang Pei, Yadong Wu*, Song Wang, Fupan Wang, Hongyu Jiang, Shijian Xu, Jinquan Zhou',
     venue: 'International Conference on Virtual Reality and Visualization (ICVRV)',
     year: 2019,
@@ -195,7 +197,8 @@ export const PUBLICATIONS: Publication[] = [
     awards: 'Best Paper Honorable Mention Award',
     tags: ["WebAR", "Visual Analysis", "Best Paper Honorable Mention"],
     highlight: true,
-    pdf: 'https://ieeexplore.ieee.org/document/8948281'
+    image: 'imgs/optimized/paper_imgs/WA-VIS.webp',
+    pdf: 'https://doi.org/10.1109/ICVRV47840.2019.00011'
   },
   {
     id: 'j1',
@@ -216,7 +219,8 @@ export const PUBLICATIONS: Publication[] = [
     year: 2023,
     type: 'journal',
     tags: ["AR", "Sign Language", "MobileNet"],
-    pdf: 'https://scholar.google.com/scholar?q=AR-assisted%20Sign%20Language%20Letter%20Recognition%20Method%20Based%20on%20Improved%20MobileNet%20Network'
+    image: 'imgs/optimized/paper_imgs/MS-MobileNet.webp',
+    pdf: 'https://www.china-simulation.com/CN/10.16182/j.issn1004731x.joss.22-0216'
   },
   {
     id: 'j3',
@@ -226,7 +230,8 @@ export const PUBLICATIONS: Publication[] = [
     year: 2022,
     type: 'journal',
     tags: ["WebAR", "Classification"],
-    pdf: 'https://scholar.google.com/scholar?q=WebAR%20garbage%20classification%20information%20visualization%20method%20based%20on%20VD-MobileNet%20network'
+    image: 'imgs/optimized/paper_imgs/VD-MobileNet.webp',
+    pdf: 'https://files.sciengine.com/pdfs/2095-302X/7989F1FF868649DFB4425EE3B2794275.pdf'
   },
   {
     id: 'j4',
@@ -236,6 +241,7 @@ export const PUBLICATIONS: Publication[] = [
     year: 2020,
     type: 'journal',
     tags: ["Optical Flow", "WebAR"],
+    image: 'imgs/optimized/paper_imgs/IV-LKWA.webp',
     pdf: 'https://scholar.google.com/scholar?q=IV%20LKWA%3A%20an%20information%20visual%20analysis%20tool%20with%20advanced%20L-K%20optical%20flow%20based%20WebAR'
   }
 ];

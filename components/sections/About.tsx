@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { NEWS, PUBLICATIONS, RESEARCH_INTERESTS } from '../../constants';
 import {
   ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
   BriefcaseBusiness,
   CodeXml,
   ContactRound,
@@ -12,11 +14,14 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+
+import PaperGallery from '../PaperGallery';
+
 const CONGRATS_ICON = 'imgs/icon/congrats.png';
 
 const shouldShowCongratsIcon = (title: string) => (
   title.includes('Defense Completed') ||
-  title.includes('Ph.D. Awarded') ||
+  title.includes('Earned My Ph.D.') ||
   title.includes('Dissertation Award') ||
   title.includes('Featured') ||
   title.includes('Honor') ||
@@ -42,87 +47,57 @@ const profileLinks = [
   },
 ];
 
-const selectedPublications = PUBLICATIONS.filter((publication) =>
-  ['c1', 'c2', 'c3'].includes(publication.id)
-);
-
-const About: React.FC = () => {
+const About = ({onHardwareSelect}: {onHardwareSelect: (id: string) => void}) => {
   const [showContact, setShowContact] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const papers = PUBLICATIONS.filter(p => p.image);
+  const rotate = (delta: number) => setOffset(index => (index + delta + papers.length) % papers.length);
 
   return (
-    <div className="min-w-0 max-w-full space-y-14 lg:space-y-16">
-      <section className="grid min-w-0 gap-8 border-b border-line pb-12 md:grid-cols-[190px_minmax(0,1fr)] md:items-center lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
-        <div className="mx-auto w-full max-w-[190px] md:max-w-none">
-          <div className="aspect-[4/5] overflow-hidden rounded-lg border border-line bg-white shadow-soft">
-            <img
-              src="imgs/profilephoto260616.avif"
-              alt="Portrait of Yunqiang Pei"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className="h-full w-full scale-[1.12] object-cover object-center"
-            />
+    <>
+      <section className="spatial-hero">
+        <div className="wrap hero-inner">
+          <header className="bio">
+            <div className="identity">
+              <img src="imgs/profilephoto260616.avif" alt="Yunqiang Pei" fetchPriority="high" />
+              <div>
+                <p className="availability"><span /> Open to research opportunities</p>
+                <p className="credentials"><GraduationCap size={17} /> Ph.D., UESTC <i /> <MapPin size={15} /> Chengdu</p>
+              </div>
+            </div>
+            <h1 className="display">Yunqiang Pei<span>.</span></h1>
+            <h2 className="display">AR <span>×</span> AI Researcher</h2>
+            <p className="intro">
+              I study how augmented reality and AI can work together as proactive, context-aware assistants.
+              My research spans human-agent alignment, multimodal reasoning, and physiological sensing.
+            </p>
+            <div className="socials">
+              <button className="email-btn" type="button" onClick={() => setShowContact(!showContact)} aria-expanded={showContact}>
+                <Mail size={17} /> {showContact ? 'Hide email' : 'Email'}
+              </button>
+              {profileLinks.map(link => (
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                  <link.icon size={17} />{link.label}
+                </a>
+              ))}
+            </div>
+            {showContact && <p className="page-enter mt-3 font-mono text-sm text-brand-700">yqsimonpei3940 [at] hotmail.com</p>}
+          </header>
+
+        </div>
+      </section>
+      <div className="wrap home-content">
+      <section>
+        <div className="work-head">
+          <h2 className="display">Selected Publications</h2>
+          <a href="#publications">View all <ArrowUpRight size={17}/></a>
+          <div className="arrows">
+            <button title="Previous publication" onClick={() => rotate(-1)}><ArrowLeft size={18}/></button>
+            <button title="Next publication" onClick={() => rotate(1)}><ArrowRight size={18}/></button>
           </div>
         </div>
-
-        <header className="min-w-0">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase text-brand-700">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            Open to research opportunities
-          </div>
-          <h1 className="mt-4 text-4xl font-bold text-ink sm:text-5xl">Yunqiang Pei</h1>
-          <p className="mt-3 text-lg font-semibold text-brand-800 sm:text-xl">AR × AI Researcher</p>
-
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-            <span className="inline-flex items-center gap-2">
-              <GraduationCap className="h-4 w-4 text-brand-600" aria-hidden="true" />
-              Ph.D., UESTC
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-brand-600" aria-hidden="true" />
-              Chengdu
-            </span>
-          </div>
-
-          <p className="mt-6 max-w-3xl text-base leading-7 text-[#526263] sm:text-lg sm:leading-8">
-            I study how augmented reality and artificial intelligence can work together as
-            proactive, context-aware assistants. My work centers on human-agent alignment,
-            multimodal reasoning, and physiological sensing in interactive systems.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            {profileLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#465657] transition-colors hover:text-brand-800"
-              >
-                <link.icon className="h-4 w-4 text-[#7e8c8a] transition-colors group-hover:text-brand-600" aria-hidden="true" />
-                {link.label}
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => setShowContact((value) => !value)}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#465657] transition-colors hover:text-brand-800"
-              aria-expanded={showContact}
-            >
-              <Mail className="h-4 w-4 text-[#7e8c8a]" aria-hidden="true" />
-              {showContact ? 'Hide email' : 'Email'}
-            </button>
-          </div>
-
-          {showContact && (
-            <p className="page-enter mt-3 w-fit border-l-2 border-brand-400 pl-3 font-mono text-sm text-brand-800">
-              yqsimonpei3940 [at] hotmail.com
-            </p>
-          )}
-        </header>
+        <PaperGallery featured onHardwareSelect={onHardwareSelect} papers={[...papers.slice(offset), ...papers.slice(0, offset)]} />
       </section>
-
       <section className="grid min-w-0 gap-7 border-b border-line pb-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase text-brand-700">
@@ -184,59 +159,6 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      <section>
-        <div className="flex items-end justify-between gap-4 border-b border-line pb-5">
-          <div>
-            <p className="text-xs font-bold uppercase text-brand-700">Recent research</p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Selected Publications</h2>
-          </div>
-          <a
-            href="#publications"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900"
-          >
-            View all
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-
-        <div>
-          {selectedPublications.map((publication) => (
-            <article
-              key={publication.id}
-              className="grid gap-4 border-b border-[#e3eae8] py-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center"
-            >
-              <div className="flex aspect-video items-center justify-center overflow-hidden rounded-md border border-line bg-[#eef2f1] p-3">
-                <img
-                  src={publication.image}
-                  alt={`${publication.title} research figure`}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-bold leading-5 text-brand-700">
-                  {publication.year} · {publication.venue}
-                </p>
-                <h3 className="mt-1.5 text-base font-bold leading-6 text-ink sm:text-lg">
-                  {publication.title}
-                </h3>
-                {publication.pdf && (
-                  <a
-                    href={publication.pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#667576] transition-colors hover:text-brand-800"
-                  >
-                    Open paper
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section>
         <div className="mb-2 flex items-end justify-between gap-4 border-b border-line pb-5">
@@ -289,6 +211,7 @@ const About: React.FC = () => {
         </div>
       </section>
     </div>
+    </>
   );
 };
 

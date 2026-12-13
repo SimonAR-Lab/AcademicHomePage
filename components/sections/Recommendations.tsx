@@ -43,6 +43,15 @@ const SPEAKING_TOOLS: SpeakingTool[] = [
     url: 'https://openai.com/index/introducing-gpt-live/',
     badge: 'Latest',
     note: 'Paid: GPT-Live-1 | Free: GPT-Live-1 mini. Rolling out on web and mobile.'
+  },
+  {
+    name: 'Nuance Labs',
+    logo: 'imgs/icon/language_learn/nuance_logo.png',
+    screenshot: 'imgs/icon/language_learn/nuance_preview.jpg',
+    tagline: 'Talk face to face with Emma or Nora, two AI conversation partners.',
+    bestFor: 'Practicing eye contact and turn-taking in English.',
+    highlights: ['Live video', 'AI conversation', 'In browser'],
+    url: 'https://app.nuancelabs.ai/'
   }
 ];
 
@@ -68,7 +77,7 @@ const Recommendations: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {SPEAKING_TOOLS.map((tool) => (
             <article key={tool.name} className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white">
               <div className="border-b border-[#e8edeb] p-4">
@@ -97,7 +106,7 @@ const Recommendations: React.FC = () => {
               <div className="flex h-72 items-center justify-center border-b border-[#e8edeb] bg-[#eef2f1] p-4 md:h-64 xl:h-72">
                 <img
                   src={tool.screenshot}
-                  alt={`${tool.name} conversation interface`}
+                  alt={`${tool.name} preview`}
                   className="h-full w-full object-contain"
                   loading="lazy"
                   decoding="async"

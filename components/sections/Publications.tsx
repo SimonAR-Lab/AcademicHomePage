@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { PUBLICATIONS } from '../../constants';
-import { Cpu, ExternalLink, Layers3 } from 'lucide-react';
+import { Layers3 } from 'lucide-react';
 import PageHeader from '../PageHeader';
 
-const MEDAL_ICON = 'imgs/icon/medal.png';
+import PaperGallery from '../PaperGallery';
 
 interface PublicationsProps {
   onHardwareSelect?: (hardwareId: string) => void;
@@ -46,7 +46,6 @@ const Publications: React.FC<PublicationsProps> = ({ onHardwareSelect }) => {
     poster: PUBLICATIONS.filter((publication) => publication.type === 'poster').length,
   };
 
-  const awardTags = new Set(['Best Paper Nomination', 'Best Paper Honorable Mention']);
   const filters: Array<{ id: PublicationFilter; label: string; count: number }> = [
     { id: 'all', label: 'All', count: counts.all },
     { id: 'highlight', label: 'Selected', count: counts.highlight },
@@ -108,131 +107,7 @@ const Publications: React.FC<PublicationsProps> = ({ onHardwareSelect }) => {
                   </span>
                 </div>
 
-                <div className="space-y-4">
-                  {publications.map((publication) => (
-                    <article
-                      key={publication.id}
-                      className={`relative overflow-hidden rounded-lg border bg-white transition-colors ${
-                        publication.highlight
-                          ? 'border-brand-300'
-                          : 'border-[#dce5e2] hover:border-[#b9cac6]'
-                      }`}
-                    >
-                      {publication.highlight && (
-                        <span className="absolute inset-y-0 left-0 w-1 bg-brand-600" aria-hidden="true" />
-                      )}
-
-                      <div className={`grid ${publication.image ? 'md:grid-cols-[230px_minmax(0,1fr)]' : ''}`}>
-                        {publication.image && (
-                          <div className="flex min-h-44 items-center justify-center border-b border-[#e4ebe9] bg-[#f1f5f4] p-5 md:border-b-0 md:border-r">
-                            <img
-                              src={publication.image}
-                              alt={`${publication.title} research figure`}
-                              loading="lazy"
-                              decoding="async"
-                              className="aspect-video w-full object-contain"
-                            />
-                          </div>
-                        )}
-
-                        <div className="min-w-0 p-5 sm:p-6">
-                          <p className="max-w-3xl text-xs font-bold leading-5 text-brand-700">
-                            {publication.venue}
-                          </p>
-
-                          {publication.pdf ? (
-                            <a
-                              href={publication.pdf}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group/title mt-2 inline-flex items-start gap-2 text-lg font-bold leading-snug text-[#1d2c2d] transition-colors hover:text-brand-800 sm:text-xl"
-                            >
-                              <span>{publication.title}</span>
-                              <ExternalLink
-                                className="mt-1 h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover/title:opacity-100"
-                                aria-hidden="true"
-                              />
-                            </a>
-                          ) : (
-                            <h3 className="mt-2 text-lg font-bold leading-snug text-[#1d2c2d] sm:text-xl">{publication.title}</h3>
-                          )}
-
-                          <p className="mt-2 text-sm leading-6 text-[#627172]">
-                            {publication.authors.split(', ').map((author, index) => (
-                              <React.Fragment key={`${publication.id}-${author}-${index}`}>
-                                <span
-                                  className={
-                                    author.includes('Yunqiang Pei')
-                                      ? 'font-bold text-[#263536] underline decoration-brand-400 decoration-2 underline-offset-2'
-                                      : ''
-                                  }
-                                >
-                                  {author}
-                                </span>
-                                {index < publication.authors.split(', ').length - 1 ? ', ' : ''}
-                              </React.Fragment>
-                            ))}
-                          </p>
-
-                          <div className="mt-4 flex flex-wrap gap-2">
-                            {publication.tags?.map((tag) => {
-                              const isAward = awardTags.has(tag);
-                              return (
-                                <span
-                                  key={`${publication.id}-${tag}`}
-                                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${
-                                    isAward
-                                      ? 'border-amber-200 bg-amber-50 text-amber-800'
-                                      : 'border-[#d7e0de] bg-[#f7f9f8] text-[#627172]'
-                                  }`}
-                                >
-                                  {isAward && (
-                                    <img
-                                      src={MEDAL_ICON}
-                                      alt=""
-                                      aria-hidden="true"
-                                      loading="lazy"
-                                      decoding="async"
-                                      className="h-3.5 w-3.5 object-contain"
-                                    />
-                                  )}
-                                  {tag}
-                                </span>
-                              );
-                            })}
-                          </div>
-
-                          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#edf1f0] pt-4">
-                            {publication.pdf && (
-                              <a
-                                href={publication.pdf}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-md bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
-                              >
-                                Open paper
-                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                              </a>
-                            )}
-
-                            {publication.hardware?.map((device) => (
-                              <button
-                                key={`${publication.id}-${device.id}`}
-                                type="button"
-                                onClick={() => onHardwareSelect?.(device.id)}
-                                className="inline-flex items-center gap-1.5 rounded-md border border-[#cfdad7] bg-white px-3 py-1.5 text-xs font-semibold text-[#526263] transition-colors hover:border-brand-400 hover:bg-brand-50 hover:text-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                                title={`Open ${device.name} in Research Hardware`}
-                              >
-                                <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-                                {device.name}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
+                <PaperGallery papers={publications} onHardwareSelect={onHardwareSelect} />
               </section>
             ))
           )}

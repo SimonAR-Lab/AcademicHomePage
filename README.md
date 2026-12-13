@@ -30,6 +30,18 @@ To publish the generated site to the `gh-pages` branch:
 npm run deploy
 ```
 
+## Private Analytics
+
+Visitor statistics are collected through Cloudflare Web Analytics and are only
+available in the site owner's authenticated Cloudflare dashboard. Set the
+public site beacon token at build time:
+
+```bash
+VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN=your_site_token npm run build
+```
+
+Do not store Cloudflare account or API credentials in this repository.
+
 ## Project Structure
 
 ```text

@@ -349,7 +349,7 @@ const Hardware: React.FC<HardwareProps> = ({ focusDeviceId }) => {
       </dl>
 
       <div
-        className="flex w-fit max-w-full overflow-x-auto rounded-md border border-[#cfdad7] bg-white p-1"
+        className="flex w-fit max-w-full flex-wrap rounded-md border border-[#cfdad7] bg-white p-1"
         role="group"
         aria-label="Filter hardware by category"
       >

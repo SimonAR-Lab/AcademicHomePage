@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Calendar, Images, MapPin, Maximize2, X } from 'lucide-react';
 import PageHeader from '../PageHeader';
@@ -266,7 +267,7 @@ const Gallery: React.FC = () => {
         ))}
       </div>
 
-      {selectedPhoto && (
+      {selectedPhoto && createPortal(
           <div
             className="page-enter fixed inset-0 z-[80] flex items-center justify-center bg-[#101819]/90 p-4 backdrop-blur-sm"
             onClick={() => setSelectedPhoto(null)}
@@ -307,7 +308,7 @@ const Gallery: React.FC = () => {
                 {selectedPhoto.caption}
               </div>
             </div>
-          </div>
+          </div>, document.body
       )}
     </div>
   );

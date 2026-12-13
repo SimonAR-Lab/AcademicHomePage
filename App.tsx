@@ -1,5 +1,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
+import Studio from './components/Studio';
 import Navigation from './components/Navigation';
+import PrivateAnalytics from './components/PrivateAnalytics';
 import About from './components/sections/About';
 import { Section } from './types';
 
@@ -24,47 +26,46 @@ const getSectionFromHash = (): Section | null => {
 };
 
 const App: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<Section>(() => getSectionFromHash() ?? Section.ABOUT);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<Section | null>(getSectionFromHash);
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark');
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
   const [hardwareFocusId, setHardwareFocusId] = useState<string | null>(null);
 
   useEffect(() => {
     const handleHashChange = () => {
       const nextSection = getSectionFromHash();
-      if (!nextSection) return;
-
+      if (window.location.hash === '#main-content') return;
       setActiveSection(nextSection);
-      setIsMobileMenuOpen(false);
-      window.scrollTo({ top: 0 });
+      if (nextSection !== Section.HARDWARE) setHardwareFocusId(null);
     };
 
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape' && !document.querySelector('dialog[open], [aria-modal=true]')) window.location.hash = 'studio';
+    }
+    window.addEventListener('keydown', escape);
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('keydown', escape);
+    };
   }, []);
 
   useEffect(() => {
-    document.title = `${SECTION_TITLES[activeSection]} | Yunqiang Pei`;
+    document.title = `${activeSection ? SECTION_TITLES[activeSection] : "AR × AI Studio"} | Yunqiang Pei`;
   }, [activeSection]);
-
-  const handleSectionChange = (section: Section) => {
-    if (section === activeSection && window.location.hash === `#${section}`) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-      return;
-    }
-
-    window.location.hash = section;
-  };
 
   const handleHardwareSelect = (hardwareId: string) => {
     setHardwareFocusId(hardwareId);
-    handleSectionChange(Section.HARDWARE);
+    window.location.hash = Section.HARDWARE;
   };
 
   const renderSection = () => {
     switch (activeSection) {
       case Section.ABOUT:
-        return <About />;
+        return <About onHardwareSelect={handleHardwareSelect} />;
       case Section.PUBLICATIONS:
         return <Publications onHardwareSelect={handleHardwareSelect} />;
       case Section.CV:
@@ -75,41 +76,32 @@ const App: React.FC = () => {
         return <Gallery />;
       case Section.RECOMMENDATIONS:
         return <Recommendations />;
-      default:
-        return <About />;
+      default: return null;
     }
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-canvas font-sans text-ink">
-      <a
-        href="#main-content"
-        className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-md bg-brand-800 px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0"
-      >
-        Skip to main content
-      </a>
-
-      <Navigation
-        activeSection={activeSection}
-        setActiveSection={handleSectionChange}
-        isMobileMenuOpen={isMobileMenuOpen}
-        setIsMobileMenuOpen={setIsMobileMenuOpen}
-      />
-
-      <main id="main-content" className="min-h-[calc(100vh-72px)] w-full min-w-0 max-w-full overflow-hidden">
-        <div className="mx-auto w-full min-w-0 max-w-[1240px] px-5 py-9 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
-          <div key={activeSection} className="page-enter">
-            <Suspense fallback={<SectionLoading />}>
-              {renderSection()}
-            </Suspense>
-          </div>
-
-          <footer className="mt-20 flex flex-col gap-2 border-t border-line pt-6 text-xs text-[#718080] sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {new Date().getFullYear()} Yunqiang Pei</p>
-            <p>AR, AI, and human-centered interactive systems</p>
-          </footer>
+    <div onPointerDown={(event) => {
+        if (event.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const pulse = document.createElement('span');
+        pulse.className = 'click-pulse';
+        pulse.style.left = event.clientX + 'px';
+        pulse.style.top = event.clientY + 'px';
+        document.body.append(pulse);
+        pulse.onanimationend = () => pulse.remove();
+      }}
+      className="studio-shell" data-reading={!!activeSection}>
+      <PrivateAnalytics />
+      <Studio active={activeSection} dark={dark} toggleTheme={() => setDark(!dark)} />
+      <Navigation active={activeSection} />
+      {activeSection && <main key={activeSection} id="main-content" className="reader" tabIndex={-1}
+        aria-label={SECTION_TITLES[activeSection]} ref={node => {node?.focus({preventScroll:true})}}>
+        <div className="reader-body">
+          <Suspense fallback={<SectionLoading />}>
+            {renderSection()}
+          </Suspense>
         </div>
-      </main>
+      </main>}
     </div>
   );
 };

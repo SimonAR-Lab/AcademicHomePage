@@ -8,26 +8,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        canvas: '#f4f7f6',
-        ink: '#172526',
-        muted: '#607071',
-        line: '#dce5e2',
+        canvas: 'var(--surface)',
+        ink: 'var(--text)',
+        muted: 'var(--muted)',
+        line: 'var(--line)',
         brand: {
-          50: '#eef8f6',
-          100: '#d9efeb',
-          200: '#b9dfd8',
-          300: '#88c8bd',
-          400: '#4ea99f',
-          500: '#218c83',
-          600: '#14756e',
-          700: '#115f5a',
-          800: '#114c49',
-          900: '#123f3d',
+          50: '#eef5ff', 100: '#dfecff', 200: '#bdd9ff', 300: '#92bcff',
+          400: '#6399fe', 500: '#3478fc', 600: 'var(--blue)',
+          700: 'var(--blue)', 800: 'var(--deep)', 900: 'var(--text)',
         },
       },
       fontFamily: {
         sans: [
-          'Inter',
+          'Inter Variable',
           'ui-sans-serif',
           '-apple-system',
           'BlinkMacSystemFont',
