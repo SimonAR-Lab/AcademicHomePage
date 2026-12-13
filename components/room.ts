@@ -97,13 +97,15 @@ export function makeRoom(scene:T.Scene) {
   const outdoor=loader.load('imgs/alpine-lake.webp');
   outdoor.colorSpace=T.SRGBColorSpace;
   const weather=makeWeather(outdoor);
-  const lake=mesh(scene,new T.PlaneGeometry(62,24.8),weather.view,0,4.44,-36);
-  lake.castShadow=lake.receiveShadow=false;
+  // The shader centers the skybox on the camera and draws it at the far plane.
+  const skybox=mesh(scene,new T.BoxGeometry(2,2,2),weather.view,0,0,0);
+  skybox.castShadow=skybox.receiveShadow=skybox.frustumCulled=false;
+  skybox.raycast=()=>{};
+  skybox.renderOrder=1;
   const environment=outdoor.clone();
   environment.mapping=T.EquirectangularReflectionMapping;
   outdoor.onUpdate=()=>{environment.image=outdoor.image;environment.needsUpdate=true;outdoor.onUpdate=null};
   scene.environment=environment;
-  scene.background=new T.Color(0xbcd5df);
   box(floor,0,-.104,3,23,.2,21,weather.receive(ash));
   weather.receive(blonde);
   weather.receive(walnut);

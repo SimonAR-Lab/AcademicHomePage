@@ -34,33 +34,48 @@ export function makeWeather(lake:T.Texture) {
     }
   `;
   const view=new T.ShaderMaterial({
-    uniforms,
-    vertexShader:`varying vec2 vUv;
+    uniforms,side:T.BackSide,depthWrite:false,
+    vertexShader:`varying vec3 sight;
       void main(){
-        vUv=uv;
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        sight=position;
+        vec4 clip=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
+        gl_Position=clip.xyww;
       }`,
     fragmentShader:clouds+`
-      varying vec2 vUv;
+      varying vec3 sight;
       uniform sampler2D panorama;
+      // Keep the central perspective, easing toward the photo edges without tiling.
+      float extendView(float x,float start,float limit){
+        float d=max(0.,x-start)/(limit-start);
+        return min(x,start)+(limit-start)*d*inversesqrt(1.+d*d);
+      }
       void main(){
-        vec2 uv=vUv;
+        vec3 ray=normalize(sight);
+        float bearing=atan(ray.x,-ray.z);
+        float elevation=asin(clamp(ray.y,-1.,1.));
+        // The opposite shore is at lake level, about 42 scene units away.
+        float height=(elevation+atan(cameraPosition.y/42.))*1.72;
+        // Animate in angular coordinates so ripples and clouds keep their scale
+        // even where the panorama is eased into the peripheral view.
+        vec2 field=vec2(.5+bearing*.69,.345+height);
+        vec2 uv=vec2(.5+sign(bearing)*extendView(abs(bearing)*.64,.31,.498),
+          .345+(height>0.?extendView(height,.42,.65):-extendView(-height,.14,.326)));
         float t=windTime;
         float depth=1.-smoothstep(.04,.345,uv.y);
         float shore=1.-smoothstep(.323,.344,uv.y);
-        vec2 waves=uv*vec2(150.,575.);
+        vec2 waves=field*vec2(150.,575.);
         float chop=noiseAt(waves+vec2(.72*t,-1.38*t));
         float swell=noiseAt(waves*.43+vec2(-.46*t,.77*t));
         float slope=chop*.63+swell*.37;
         vec2 distort=vec2(chop-.5,slope-.5)*vec2(.005,.023);
         vec3 col=texture2D(panorama,uv+distort*shore*(.35+depth)).rgb;
-        float cloudHeight=.575+abs(uv.y-.34)*.46;
-        float shade=cloud(vec2(uv.x,cloudHeight));
+        float cloudHeight=.575+abs(field.y-.34)*.46;
+        float shade=cloud(vec2(field.x,cloudHeight));
         float sky=smoothstep(.558,.604,uv.y);
         col*=1.-.27*shade*(1.-sky);
         if(uv.y>.55){
-          float cover=cloud(uv);
-          float edge=cloud(uv+vec2(-.002,.009));
+          float cover=cloud(field);
+          float edge=cloud(field+vec2(-.002,.009));
           vec3 vapor=mix(vec3(.64,.70,.79),vec3(1.,.97,.88),smoothstep(-.23,.25,cover-edge));
           col=mix(col,vapor,cover*.89*sky);
         }
